@@ -1,0 +1,328 @@
+/* =============================================
+   SkyCast – Responsive Design System
+   responsive.css
+   ============================================= */
+
+/* ─────────────────────────────────────────────
+   0. Base Layout Container
+   ───────────────────────────────────────────── */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+}
+
+/* ─────────────────────────────────────────────
+   1. Large Desktop Adjustments (max-width: 1280px)
+   ───────────────────────────────────────────── */
+@media (max-width: 1280px) {
+  :root {
+    --space-2xl: 36px;
+    --space-3xl: 48px;
+  }
+  
+  .container {
+    max-width: 1080px;
+  }
+}
+
+/* ─────────────────────────────────────────────
+   2. Small Desktop (max-width: 1024px)
+   ───────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  :root {
+    --space-xl: 24px;
+    --space-2xl: 32px;
+  }
+
+  .container {
+    max-width: 960px;
+  }
+
+  /* Dashboard Grid: 2 columns */
+  .dashboard-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: var(--space-md);
+  }
+
+  /* Daily Forecast Item Grid adjustment */
+  .daily-item {
+    gap: var(--space-md);
+  }
+}
+
+/* ─────────────────────────────────────────────
+   3. Tablet Devices (max-width: 768px)
+   ───────────────────────────────────────────── */
+@media (max-width: 768px) {
+  :root {
+    --space-lg: 16px;
+    --space-xl: 20px;
+    --radius-xl: 20px;
+    --radius-lg: 12px;
+  }
+
+  .container {
+    padding: 0 var(--space-md);
+  }
+
+  /* App Header adaptation */
+  .app-header {
+    top: var(--space-sm);
+    margin-bottom: var(--space-lg);
+  }
+
+  .header-inner {
+    flex-wrap: wrap;
+    gap: var(--space-md);
+  }
+
+  .search-container {
+    order: 3;
+    width: 100%;
+    max-width: 100% !important;
+  }
+
+  /* Hero section adjustments */
+  .hero-section {
+    padding: var(--space-lg) !important;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr !important;
+    gap: var(--space-lg) !important;
+    text-align: center;
+  }
+
+  .hero-main {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero-temp-group {
+    align-items: center;
+  }
+
+  .hero-info {
+    border-left: none !important;
+    border-top: 1px solid var(--glass-border);
+    padding-left: 0 !important;
+    padding-top: var(--space-md);
+    align-items: center !important;
+  }
+
+  .hero-location {
+    justify-content: center;
+  }
+
+  .hero-quick-stats {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: var(--space-sm) !important;
+    margin-top: var(--space-md);
+  }
+
+  /* Dashboard Grid: 2 columns */
+  .dashboard-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  /* Daily Item layout simplify */
+  .daily-item {
+    grid-template-columns: 1fr auto 1fr !important;
+    gap: var(--space-sm);
+    padding: var(--space-md) !important;
+  }
+
+  .daily-details {
+    grid-column: 1 / -1;
+    justify-content: space-around;
+    border-top: 1px solid var(--glass-border);
+    padding-top: var(--space-sm);
+    margin-top: var(--space-xs);
+  }
+
+  /* AQI content stacks */
+  .aqi-content {
+    flex-direction: column;
+    gap: var(--space-lg) !important;
+  }
+
+  .aqi-hero {
+    width: 100% !important;
+    flex-direction: row !important;
+    justify-content: center;
+    gap: var(--space-lg);
+  }
+
+  .aqi-pollutant-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    width: 100% !important;
+  }
+}
+
+/* ─────────────────────────────────────────────
+   4. Mobile Devices (max-width: 480px)
+   ───────────────────────────────────────────── */
+@media (max-width: 480px) {
+  :root {
+    --space-md: 12px;
+    --space-lg: 16px;
+    --radius-xl: 16px;
+    --radius-lg: 12px;
+  }
+
+  .container {
+    padding: 0 var(--space-sm);
+  }
+
+  /* Header adjustments */
+  .app-header {
+    top: var(--space-xs);
+    padding: var(--space-sm) !important;
+  }
+
+  .header-inner {
+    gap: var(--space-sm);
+  }
+
+  .app-logo .logo-text {
+    font-size: 1.2rem;
+  }
+
+  .header-controls {
+    gap: var(--space-xs);
+  }
+
+  .control-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 0.9rem;
+  }
+
+  /* Search dropdown results full width */
+  .search-results {
+    width: calc(100% + 24px) !important;
+    left: -12px !important;
+    right: -12px !important;
+    border-radius: 0 0 var(--radius-md) var(--radius-md) !important;
+  }
+
+  /* Hero Temp size reduction */
+  .hero-temp {
+    font-size: clamp(3.5rem, 12vw, 5rem) !important;
+  }
+
+  .hero-quick-stats {
+    grid-template-columns: 1fr !important;
+    gap: var(--space-xs) !important;
+  }
+
+  /* Dashboard Grid: 2 columns for metric cards to remain compact */
+  .dashboard-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: var(--space-xs);
+  }
+
+  .metric-card {
+    padding: var(--space-md) !important;
+  }
+
+  .metric-card-value {
+    font-size: 1.5rem !important;
+  }
+
+  .metric-card-detail {
+    font-size: 0.75rem !important;
+  }
+
+  /* Hourly Forecast section */
+  .hourly-card {
+    width: 85px !important;
+    padding: var(--space-sm) !important;
+  }
+
+  .hourly-temp {
+    font-size: 0.95rem !important;
+  }
+
+  /* Daily item simplified list layout */
+  .daily-item {
+    grid-template-columns: 1fr auto 1fr !important;
+    padding: var(--space-sm) !important;
+  }
+
+  .daily-day-info {
+    text-align: left;
+  }
+
+  .daily-day {
+    font-size: 0.85rem !important;
+  }
+
+  .daily-date {
+    font-size: 0.75rem !important;
+  }
+
+  .daily-desc {
+    display: none; /* Hide description text to save horizontal space */
+  }
+
+  .daily-temp-range {
+    justify-content: flex-end;
+    min-width: 90px !important;
+    gap: var(--space-xs) !important;
+  }
+
+  .daily-temp-bar {
+    display: none; /* Hide progress bar on mobile */
+  }
+
+  /* AQI layout */
+  .aqi-hero {
+    flex-direction: column !important;
+    align-items: center;
+    text-align: center;
+  }
+
+  .aqi-gauge {
+    width: 140px !important;
+    height: 140px !important;
+  }
+
+  .aqi-gauge-value {
+    font-size: 1.8rem !important;
+  }
+
+  .aqi-pollutant-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: var(--space-xs) !important;
+  }
+
+  .pollutant-card {
+    padding: var(--space-sm) !important;
+  }
+
+  /* Error Toast full width */
+  .error-toast {
+    left: var(--space-sm) !important;
+    right: var(--space-sm) !important;
+    width: auto !important;
+    bottom: var(--space-sm) !important;
+  }
+}
+
+/* ─────────────────────────────────────────────
+   5. Accessibility Prefers Reduced Motion
+   ───────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-delay: 0s !important;
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+    transform: none !important;
+  }
+}

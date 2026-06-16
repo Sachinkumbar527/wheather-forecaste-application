@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SkyCast – Real-time weather forecasts with hourly and daily predictions, air quality index, and weather alerts for any city worldwide.">
+  <meta name="theme-color" content="#0f172a">
+  <title>SkyCast – Real-Time Weather Forecast</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/forecast.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════
+       LOADING OVERLAY
+       ═══════════════════════════════════════════════════════ -->
+  <div id="loading-overlay" class="loading-overlay">
+    <div class="loading-content">
+      <div class="loading-spinner">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+          <circle cx="24" cy="24" r="20" stroke="var(--glass-border)" stroke-width="4"/>
+          <path d="M24 4 a20 20 0 0 1 20 20" stroke="var(--accent)" stroke-width="4" stroke-linecap="round">
+            <animateTransform attributeName="transform" type="rotate" from="0 24 24" to="360 24 24" dur="0.8s" repeatCount="indefinite"/>
+          </path>
+        </svg>
+      </div>
+      <p class="loading-text">Loading weather data&hellip;</p>
+      <button id="cancel-loading-btn" class="cancel-loading-btn" aria-label="Cancel loading and search manually">Search Manually</button>
+      <div class="loading-skeleton-grid">
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       GEOLOCATION PROMPT
+       ═══════════════════════════════════════════════════════ -->
+  <div id="geo-prompt" class="geo-prompt-overlay">
+    <div class="geo-prompt-card glass-card">
+      <div class="geo-prompt-logo">☁️ <span class="gradient-text">SkyCast</span></div>
+      <h2 class="geo-prompt-title">Welcome to SkyCast</h2>
+      <p class="geo-prompt-message">Enable location access or search for a city to get started.</p>
+      <div class="geo-prompt-search">
+        <input
+          type="text"
+          id="geo-search-input"
+          class="geo-search-input"
+          placeholder="Enter city name…"
+          autocomplete="off"
+          aria-label="Search for a city"
+        >
+        <button id="geo-search-btn" class="geo-search-btn" aria-label="Search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       HEADER
+       ═══════════════════════════════════════════════════════ -->
+  <header id="app-header" class="app-header glass-card">
+    <nav class="header-inner">
+      <a href="/" class="app-logo" aria-label="SkyCast home">
+        <span class="logo-icon">☁️</span>
+        <span class="gradient-text logo-text">SkyCast</span>
+      </a>
+
+      <div class="search-container">
+        <div class="search-input-wrapper">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input
+            type="text"
+            id="search-input"
+            class="search-input"
+            placeholder="Search any city…"
+            autocomplete="off"
+            aria-label="Search for a city"
+          >
+        </div>
+        <div id="search-results" class="search-results" role="listbox" aria-label="City search results"></div>
+      </div>
+
+      <div class="header-controls">
+        <button id="unit-toggle-btn" class="control-btn" title="Switch temperature unit" aria-label="Toggle temperature unit">°C</button>
+        <button id="theme-toggle-btn" class="control-btn" title="Switch theme" aria-label="Toggle theme">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════
+       MAIN CONTENT
+       ═══════════════════════════════════════════════════════ -->
+  <div class="container">
+    <main>
+      <!-- Alerts -->
+      <section id="alerts-section" aria-label="Weather alerts"></section>
+
+      <!-- Hero / Current Weather -->
+      <section id="hero-section" class="glass-card hero-section" aria-label="Current weather"></section>
+
+      <!-- Dashboard Metric Cards -->
+      <section id="dashboard-grid" class="dashboard-grid" aria-label="Weather metrics"></section>
+
+      <!-- Hourly Forecast -->
+      <section id="hourly-section" aria-label="Hourly forecast">
+        <h2 class="section-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+          Hourly Forecast
+        </h2>
+        <div class="hourly-scroll-wrapper">
+          <div id="hourly-scroll" class="hourly-scroll"></div>
+        </div>
+      </section>
+
+      <!-- 7-Day Forecast -->
+      <section id="daily-section" aria-label="7-day forecast">
+        <h2 class="section-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+          7-Day Forecast
+        </h2>
+        <div id="daily-list" class="daily-list"></div>
+      </section>
+
+      <!-- Air Quality Index -->
+      <section id="aqi-section" aria-label="Air quality index">
+        <h2 class="section-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/>
+            <path d="M9.6 4.6A2 2 0 1 1 11 8H2"/>
+            <path d="M12.6 19.4A2 2 0 1 0 14 16H2"/>
+          </svg>
+          Air Quality Index
+        </h2>
+        <div id="aqi-content" class="aqi-content"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       FOOTER
+       ═══════════════════════════════════════════════════════ -->
+  <footer class="app-footer glass-card">
+    <div class="footer-inner">
+      <p class="footer-powered">
+        Powered by
+        <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>
+      </p>
+      <p class="footer-love">Built with ❤️ by <span class="gradient-text">SkyCast</span></p>
+      <p class="footer-year">&copy; <script>document.write(new Date().getFullYear())</script> SkyCast. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SCRIPTS  (order matters — dependencies first)
+       ═══════════════════════════════════════════════════════ -->
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/alerts.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
