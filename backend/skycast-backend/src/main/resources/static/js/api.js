@@ -8,10 +8,10 @@
  */
 
 const API = {
-  BASE_URL: 'https://api.open-meteo.com/v1/forecast',
-  AQI_URL: 'https://air-quality-api.open-meteo.com/v1/air-quality',
-  GEO_URL: 'https://geocoding-api.open-meteo.com/v1/search',
-  REVERSE_GEO_URL: 'https://nominatim.openstreetmap.org/reverse',
+  BASE_URL: '/api/weather',
+  AQI_URL: '/api/air-quality',
+  GEO_URL: '/api/search',
+  REVERSE_GEO_URL: '/api/reverse-geocode',
 
   /**
    * Helper fetch function with timeout.
@@ -49,12 +49,7 @@ const API = {
   async fetchWeather(lat, lon) {
     const params = new URLSearchParams({
       latitude: lat,
-      longitude: lon,
-      current: 'temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,cloud_cover,surface_pressure,wind_speed_10m,wind_direction_10m,wind_gusts_10m',
-      hourly: 'temperature_2m,relative_humidity_2m,apparent_temperature,precipitation_probability,precipitation,weather_code,visibility,wind_speed_10m,uv_index,is_day',
-      daily: 'weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,sunrise,sunset,uv_index_max,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,wind_direction_10m_dominant,relative_humidity_2m_max',
-      timezone: 'auto',
-      forecast_days: 7
+      longitude: lon
     });
 
     try {
@@ -78,9 +73,7 @@ const API = {
   async fetchAirQuality(lat, lon) {
     const params = new URLSearchParams({
       latitude: lat,
-      longitude: lon,
-      current: 'us_aqi,pm2_5,pm10,carbon_monoxide,nitrogen_dioxide,sulphur_dioxide,ozone',
-      timezone: 'auto'
+      longitude: lon
     });
 
     try {
@@ -102,10 +95,7 @@ const API = {
    */
   async searchCity(query) {
     const params = new URLSearchParams({
-      name: query,
-      count: 5,
-      language: 'en',
-      format: 'json'
+      name: query
     });
 
     try {
@@ -130,10 +120,7 @@ const API = {
   async reverseGeocode(lat, lon) {
     const params = new URLSearchParams({
       lat: lat,
-      lon: lon,
-      format: 'json',
-      zoom: 10,
-      addressdetails: 1
+      lon: lon
     });
 
     try {
