@@ -8,10 +8,10 @@
  */
 
 const API = {
-  BASE_URL: '/api/weather',
-  AQI_URL: '/api/air-quality',
-  GEO_URL: '/api/search',
-  REVERSE_GEO_URL: '/api/reverse-geocode',
+  BASE_URL: 'http://localhost:8080/api/weather',
+  AQI_URL: 'http://localhost:8080/api/air-quality',
+  GEO_URL: 'http://localhost:8080/api/search',
+  REVERSE_GEO_URL: 'http://localhost:8080/api/reverse-geocode',
 
   /**
    * Helper fetch function with timeout.

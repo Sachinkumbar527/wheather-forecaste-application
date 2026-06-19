@@ -20,7 +20,7 @@ var Storage = {
   syncFromBackend: async function() {
     try {
       // 1. Fetch preferences
-      const prefRes = await fetch('/api/users/preferences');
+      const prefRes = await fetch('http://localhost:8080/api/users/preferences');
       if (prefRes.ok) {
         const prefs = await prefRes.json();
         if (prefs) {
@@ -41,7 +41,7 @@ var Storage = {
    */
   initBackendUser: async function() {
     try {
-      await fetch('/api/users/init', { method: 'POST' });
+      await fetch('http://localhost:8080/api/users/init', { method: 'POST' });
       await this.syncFromBackend();
     } catch (e) {
       console.warn('Backend init failed:', e);
@@ -54,7 +54,7 @@ var Storage = {
   syncPreferencesToBackend: function() {
     const theme = this.getTheme();
     const unit = this.getUnit();
-    fetch('/api/users/preferences', {
+    fetch('http://localhost:8080/api/users/preferences', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ theme: theme, temperatureUnit: unit })
@@ -110,7 +110,7 @@ var Storage = {
   setLastCity: function (city) {
     localStorage.setItem(this.KEYS.LAST_CITY, JSON.stringify(city));
     // Sync to backend history
-    fetch('/api/users/history', {
+    fetch('http://localhost:8080/api/users/history', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ query: city.name })
